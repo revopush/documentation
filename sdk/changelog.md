@@ -8,13 +8,17 @@ Revopush maintains two SDK release lines and an Expo config plugin:
 
 ## SDK 2.x
 
-### 2.6.3 — Unreleased
+### 2.6.4 — December 9, 2026
+
+- Added Swift Package Manager support on iOS for React Native 0.88 and later, where it is an experimental opt-in. See [iOS setup](/sdk/ios). CocoaPods remains supported and its integration is unchanged.
+
+### 2.6.3 — November 12, 2026
 
 - Fixed the first diff update after a store install falling back to a full download on Android apps that enable `shrinkResources` (React Native 0.80 and later). Takes effect from your next store build.
 - Fixed linker warnings for apps targeting iOS 15.5.
 - Updated dependencies.
 
-### 2.5.4 — Unreleased
+### 2.5.4 — November 12, 2026
 
 - Backported the changes from 2.6.3.
 
