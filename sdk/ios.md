@@ -6,7 +6,7 @@ Once you've acquired the CodePush plugin, you need to integrate it into the Xcod
 
 1. Install the native iOS dependencies.
 
-   **React Native 0.88 and above (Swift Package Manager):** React Native 0.88 deprecates CocoaPods and builds iOS apps with Swift Package Manager. The SDK (2.6.3 and later) ships its own `Package.swift`, so React Native's autolinking picks it up with no extra configuration:
+   **React Native 0.88 and above (Swift Package Manager):** React Native 0.88 deprecates CocoaPods and builds iOS apps with Swift Package Manager. The SDK (2.6.4 and later) ships its own `Package.swift`, so React Native's autolinking picks it up with no extra configuration:
    1. Set your app target's **iOS Deployment Target** to **15.5** or higher (Xcode → target → General → Minimum Deployments). The React Native 0.88 template starts at 15.1. The SDK has required 15.5 under CocoaPods too, and Swift Package Manager rejects the build otherwise (`The package product 'CodePush' requires minimum platform version 15.5`).
    2. Run `npx react-native spm` in your app's root. On a project that still uses CocoaPods, run `npx react-native spm add --deintegrate` to migrate it. After adding or upgrading `@revopush/react-native-code-push`, run `npx react-native spm update`, or just build: the generated **Sync SPM Autolinking** build phase updates the package automatically.
 
