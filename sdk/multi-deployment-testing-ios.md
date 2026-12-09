@@ -52,7 +52,7 @@ To set this up, perform the following steps:
 
 And that's it! Now when you run or build your app, your staging builds will automatically be configured to sync with your `Staging` deployment, and your release builds will be configured to sync with your `Production` deployment.
 
-*NOTE: CocoaPods users may need to run `pod install` before building with their new release configuration. Swift Package Manager users (React Native 0.88 and later) may need to run `npx react-native spm update`.*
+*NOTE: CocoaPods users may need to run `pod install` before building with their new release configuration. Apps that opted in to Swift Package Manager (React Native 0.88 and later) may need to run `npx react-native spm update`.*
 
 *Note: If you encounter the error message `ld: library not found for ...`, please consult [this issue](https://github.com/microsoft/react-native-code-push/issues/426) for a possible solution.*
 

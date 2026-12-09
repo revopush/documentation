@@ -44,7 +44,7 @@ platform :ios, min_ios_version_supported // [!code --]
 platform :ios, '15.5' // [!code ++]
 ```
 
-With Swift Package Manager (React Native 0.88 and later) the same problem shows up as:
+If your app opted in to Swift Package Manager (React Native 0.88 and later), the same problem shows up as:
 
 ```c++
 The package product 'CodePush' requires minimum platform version 15.5 for the iOS platform, but this target supports 15.1
