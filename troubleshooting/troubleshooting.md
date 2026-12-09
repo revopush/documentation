@@ -44,6 +44,14 @@ platform :ios, min_ios_version_supported // [!code --]
 platform :ios, '15.5' // [!code ++]
 ```
 
+With Swift Package Manager (React Native 0.88 and later) the same problem shows up as:
+
+```c++
+The package product 'CodePush' requires minimum platform version 15.5 for the iOS platform, but this target supports 15.1
+```
+
+To fix it, set your app target's **iOS Deployment Target** (`IPHONEOS_DEPLOYMENT_TARGET`) to `15.5` or higher in Xcode.
+
 ## Unexpectedly large bundle sizes
 
 Check if source maps or debug symbols are included. Exclude sourcemaps in production bundles

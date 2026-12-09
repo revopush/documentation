@@ -4,9 +4,19 @@ Once you've acquired the CodePush plugin, you need to integrate it into the Xcod
 
 ## Plugin Installation and Configuration for React Native 0.76 version and above (iOS)
 
-1. Run `cd ios && pod install && cd ..` to install all the necessary CocoaPods dependencies.
+1. Install the native iOS dependencies.
 
-2. Change bundleUrl on AppDelegate file.
+   **React Native 0.88 and above (Swift Package Manager):** React Native 0.88 deprecates CocoaPods and builds iOS apps with Swift Package Manager. The SDK (2.6.3 and later) ships its own `Package.swift`, so React Native's autolinking picks it up with no extra configuration:
+   1. Set your app target's **iOS Deployment Target** to **15.5** or higher (Xcode → target → General → Minimum Deployments). The React Native 0.88 template starts at 15.1. The SDK has required 15.5 under CocoaPods too, and Swift Package Manager rejects the build otherwise (`The package product 'CodePush' requires minimum platform version 15.5`).
+   2. Run `npx react-native spm` in your app's root. On a project that still uses CocoaPods, run `npx react-native spm add --deintegrate` to migrate it. After adding or upgrading `@revopush/react-native-code-push`, run `npx react-native spm update`, or just build: the generated **Sync SPM Autolinking** build phase updates the package automatically.
+
+   Swift Package Manager fetches [ZipArchive](https://github.com/ZipArchive/ZipArchive) from GitHub on the first package resolution. The other SDK dependencies ship with the npm package. React Native's experimental remote package mode (`RN_SPM_REMOTE_URL`) is not supported yet.
+
+   **CocoaPods (React Native 0.87 and below, or 0.88 apps that still use `pod install`):** run `cd ios && pod install && cd ..` to install all the necessary CocoaPods dependencies.
+
+   *NOTE: under CocoaPods, the CodePush pod also sets the `SOURCEMAP_FILE` build setting on your app target, so the **Bundle React Native code and images** phase writes a source map. Swift Package Manager cannot set app build settings. If your release pipeline relies on that source map (for example, for [Sentry](/cicd/sentry)), add `SOURCEMAP_FILE = $(DERIVED_FILE_DIR)/main.jsbundle.map` to your app target's build settings yourself.*
+
+2. Change bundleUrl on AppDelegate file. In apps created from the React Native 0.88+ template, the `bundleURL()` override lives in `SceneDelegate.swift` instead of `AppDelegate.swift`; make the same change there.
 
    **If you're using objective-c:**
     1. Open up the `AppDelegate.m` file, and add an import statement for the CodePush headers:
